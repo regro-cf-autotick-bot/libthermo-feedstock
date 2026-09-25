@@ -12,7 +12,7 @@ source:
   sha256: 25e9c7dc7c3ce0b208c8a2a61b3a80671384dde58fabfcca1276e458e1246307
 
 build:
-  number: 0
+  number: 1
   skip: ["osx"]
 
 outputs:
@@ -35,12 +35,12 @@ outputs:
             exists:
               - libthermo/version.hpp
       - script:
-        - if: unix
-          then:
-          - test -f ${PREFIX}/lib/cmake/libthermo/libthermoConfig.cmake
-        - if: win
-          then:
-          -  if not exist %LIBRARY_PREFIX%\lib/cmake/libthermo/libthermoConfig.cmake (exit 1)
+          - if: unix
+            then:
+              - test -f ${PREFIX}/lib/cmake/libthermo/libthermoConfig.cmake
+          - if: win
+            then:
+              - if not exist %LIBRARY_PREFIX%\lib/cmake/libthermo/libthermoConfig.cmake (exit 1)
 
   - package:
       name: pythermo
@@ -66,10 +66,10 @@ outputs:
           imports:
             - pythermo.pythermo_core
       - script:
-            interpreter: python
-            content: |
-              import pythermo._version
-              assert pythermo._version.__version__ == '${{ version }}'
+          interpreter: python
+          content: |
+            import pythermo._version
+            assert pythermo._version.__version__ == '${{ version }}'
 
 about:
   homepage: https://github.com/twiinIT/libthermo
